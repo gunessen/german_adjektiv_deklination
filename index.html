@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practice German adjective endings with 1,000 B1 sentences, instant feedback and a declension chart.">
+<title>Adjektivdeklination · Deutsch Express</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e40;--green:#00695e;--line:#dce1dc;--muted:#586976}
+body{margin:0;background:#f8f7f1;color:var(--ink);font:16px Lato,system-ui,sans-serif}
+button,select{font:inherit;font-weight:700;color:inherit;cursor:pointer;background:white;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+button:hover:enabled,select:hover{border-color:var(--green);color:var(--green);background:#effaf6}
+:focus-visible{outline:3px solid #2978ad;outline-offset:3px}
+svg{display:block}
+header,nav,.row,.pill,.brand,.link,.filters,.center{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+header{max-width:1130px;margin:auto;padding:26px 30px}
+.brand{font-size:22px;font-weight:900;letter-spacing:-.7px}
+.brand small{font-size:13px;background:#ffe692;padding:4px 8px;border-radius:7px;letter-spacing:0}
+.link{border:none;background:none;padding:10px;color:var(--green);justify-content:center}
+main{width:min(920px,92%);margin:clamp(16px,5vh,68px) auto}
+h1{font-size:clamp(27px,3.2vw,38px);letter-spacing:-1.3px;margin:0;font-weight:900}
+.row{margin-bottom:24px;flex-wrap:wrap;gap:18px}
+select{appearance:none;padding-right:37px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23172e40' stroke-width='2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") right 12px center no-repeat}
+select:hover{background-color:white;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23172e40' stroke-width='2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
+#restart{padding:12px}
+article{border-radius:26px;overflow:hidden;background:white;box-shadow:0 12px 32px #2639250c,0 2px 6px #2639250a;border:1px solid #dfe3dd;text-align:center}
+.scene{position:relative;overflow:hidden}
+.land{width:100%;height:clamp(162px,21vw,207px)}
+.stats{position:absolute;inset:18px 20px auto;display:flex;justify-content:space-between}
+.pill{background:#fffffff2;padding:9px 15px;border-radius:30px;font-weight:800;font-size:15px;gap:7px}
+.divider{height:16px;width:1px;background:var(--line);margin:0 6px}
+.track{height:6px;background:#e6eeea}
+#bar{height:100%;background:#12a98b;transition:width .3s}
+section{padding:35px 30px 28px}
+.prompt{font-size:17px;color:var(--muted);font-weight:600}
+#sentence{font:700 clamp(25px,3.15vw,36px)/1.5 Georgia,serif;margin:15px auto 30px;text-wrap:balance}
+.word{white-space:nowrap;color:var(--green)}
+#gap:empty{display:inline-block;min-width:1.55em;border-bottom:3px solid;line-height:1.1}
+#choices{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:650px;margin:auto}
+#choices button{font-size:26px;padding:18px 0;border:2px solid #dbe2e4;box-shadow:0 3px #dbe2e4;border-radius:15px}
+#choices button:hover:enabled,#choices .right{border-color:#008574;background:#e3f7ef;color:var(--green);box-shadow:0 3px #008574}
+#choices .wrong{border-color:#bc4839;background:#fff0eb;color:#ab3629;box-shadow:0 3px #bc4839}
+button:disabled{cursor:default;opacity:1}
+.center{justify-content:center;margin-top:24px;flex-wrap:wrap}
+#feedback{line-height:1.5}
+#feedback b{color:var(--green)}
+.primary{background:var(--green);color:white;padding:13px 24px}
+footer{text-align:center;color:var(--muted);margin:24px;font-size:14px}
+kbd{font:inherit;display:inline-block;background:white;border:1px solid var(--line);padding:2px 7px;border-radius:5px}
+dialog{border:none;border-radius:20px;padding:26px;width:min(510px,96%);color:inherit}
+dialog::backdrop{background:#142c4199}
+h2,h3{margin:0}
+h3{margin:20px 0 7px;color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:5px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child{text-align:left}
+[hidden]{display:none!important}
+@media(max-width:740px){
+header{padding:16px 4%}.brand{font-size:17px;gap:6px}header .link{font-size:14px;padding:6px;gap:5px}
+.row{justify-content:center;margin-bottom:16px;gap:12px}
+.filters{gap:6px}select{font-size:14px;padding:11px 29px 11px 10px;background-position:right 7px center}#restart{padding:9px}
+.stats{inset:11px 10px auto}.pill{font-size:12px;padding:7px 10px;gap:4px}
+section{padding:25px 14px 18px}#choices{gap:7px}#choices button{font-size:21px;padding:14px 0}footer{display:none}
+.land{width:max(100%,650px);position:relative;left:50%;transform:translateX(-50%)}
+}
+
+button,select{min-height:44px;touch-action:manipulation}
+#restart{min-width:44px}
+#sentence{overflow-wrap:anywhere}
+dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+@media(max-width:740px){
+ main{margin:8px auto 20px}
+ header{gap:4px;padding-block:9px}
+ header .link{padding-inline:0}
+ .filters{max-width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 44px}
+ select{min-width:0;width:100%;font-size:16px}
+ .land{height:clamp(128px,20svh,162px)}
+ .center{margin-top:18px}
+ #sentence{margin:12px auto 20px;font-size:clamp(22px,6.1vw,28px);line-height:1.4}
+ dialog{padding:16px}
+ dialog .row{justify-content:space-between}
+ #feedback{width:100%;font-size:15px}
+ #feedback:empty{display:none}
+ #next{width:100%}
+}
+@media(max-width:380px){
+ .brand small{display:none}
+ header .link{font-size:13px}
+ .pill{font-size:11px;padding:7px;gap:3px}
+ .stats{inset:9px 7px auto}
+ .divider{margin:0 3px}
+ section{padding:18px 10px 12px}
+ .prompt{font-size:15px}
+ #choices{gap:5px}
+ th,td{font-size:13px;padding:5px 2px}
+ .filters{width:100%}
+ select{padding-inline:6px 21px;background-position:right 4px center}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .land{height:62px}
+ .stats{inset:10px 12px auto}
+ header,section{padding-block:6px}
+ main,.row,#sentence,.center{margin-block:6px}
+ #choices button{padding-block:8px}
+ footer{display:none}
+}
+</style>
+<header>
+<div class="brand"><svg width="37" height="41" viewBox="0 0 40 44" aria-hidden="true"><path fill="#00695e" d="M4 12Q4 2 20 2T36 12V30Q36 36 30 36H10Q4 36 4 30Z"/><path stroke="#00695e" stroke-width="4" d="M12 34 6 42M28 34 34 42M9 39H31"/><rect x="9" y="11" width="22" height="12" rx="3" fill="white"/><path stroke="#00695e" stroke-width="2" d="M20 11V23"/><path stroke="#ffdb6b" stroke-width="3" d="M15 7H25"/><g fill="#ffdb6b"><circle cx="11" cy="29" r="2.5"/><circle cx="29" cy="29" r="2.5"/></g></svg>Deutsch Express <small>B1</small></div>
+<button class="link" id="chart"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M2 7H18M2 12H18M8 7V18"/></svg>Endings chart</button>
+</header>
+<main>
+<div class="row"><h1 lang="de">Adjektivdeklination</h1>
+<div class="filters">
+<select id="cases" aria-label="Case"><option value="">All cases</option></select>
+<select id="types" aria-label="Declension"><option value="">All types</option></select>
+<button id="restart" title="Start a new round" aria-label="Start a new round"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8a7.3 7.3 0 1 1 1 7M3 3v5h5"/></svg></button>
+</div></div>
+<article>
+<div class="scene">
+<svg class="land" aria-hidden="true" viewBox="0 0 920 207" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9e5ee"/><stop offset="1" stop-color="#fff5ce"/></linearGradient>
+<g id="tree"><path fill="#184e48" d="M-2 0V-12H2V0Z"/><path fill="currentColor" d="M0-54-10-30H-6L-14-17H-9L-17-5H17L9-17H14L6-30H10Z"/></g>
+<g id="house"><path fill="#ffefcb" d="M0 0V-21L13-34H41V0Z"/><path fill="#e4bd8e" d="M25 0V-21H47V0Z"/><path fill="#c65336" d="M-4-20 11-36H37L51-20H24L11-32 0-20Z"/><path stroke="#345462" stroke-width="4" d="M6-16v6m10-6v6m15-6v6m9-6v6M11-26v5M11-8v8"/></g>
+<g id="car"><rect width="97" height="31" rx="4" fill="#df4135"/><path stroke="#fffcdf" stroke-width="4" d="M0 21H97"/><path stroke="#233d4b" stroke-width="11" stroke-dasharray="11 4" d="M6 11H93"/><path stroke="#ac3029" stroke-width="2" d="M3 29H94"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H920V207H0Z"/>
+<circle cx="569" cy="65" r="37" fill="#ffda75"/>
+<path fill="#fffdf0" d="M156 73q6-15 24-12 9-30 38-19 10 4 13 17 20-6 28 14ZM594 55q8-11 20-9 13-27 37-16 9 4 12 13 14-2 21 12ZM320 35q4-8 15-7 12-20 29 0 11-1 16 7Z"/>
+<path fill="#94c2c6" d="M0 138 104 67 196 118 290 58 365 111 459 49 550 113 650 70 749 129 920 59V207H0Z"/>
+<path fill="#669ba9" d="M0 97 78 83 165 129 245 92 275 104 385 24 424 55 441 52 542 128 600 92 626 99 713 52 800 106 920 73V207H0Z"/>
+<path fill="#477c91" d="M385 24 353 84 380 73 318 144 542 128 441 52 424 55Z"/>
+<path fill="#fffdf1" d="M310 79 385 24 424 55 441 52 493 91 442 68 429 76 404 58 416 81 387 54 364 75 366 60 345 74 346 65ZM663 79 713 52 755 78 720 67 711 73 705 65Z"/>
+<path fill="#498982" d="M0 98Q95 74 247 135T557 131Q693 89 920 111V207H0Z"/>
+<path fill="#90b963" d="M0 97Q126 95 339 160T733 126L920 79V207H0Z"/>
+<path fill="#b9cf71" d="M0 157Q172 106 377 182L377 207H0ZM560 188Q709 107 920 128V207H560Z"/>
+<g color="#347062"><use href="#tree" x="85" y="134"/><use href="#tree" x="109" y="142"/><use href="#tree" x="240" y="153"/><use href="#tree" x="257" y="159"/><use href="#tree" x="783" y="146"/><use href="#tree" x="809" y="137"/></g>
+<use href="#house" x="118" y="144"/><use href="#house" x="186" y="146"/>
+<path fill="#fff2cf" d="M162 142V90H183V142Z"/><path fill="#25495a" d="M159 91 169 68 172 49 176 68 186 91Z"/><circle cx="172" cy="103" r="7" fill="#f3ce72"/><path fill="none" stroke="#304050" stroke-width="2" d="M172 98v5l4 2"/>
+<use href="#house" x="146" y="156"/><use href="#house" x="718" y="140"/>
+<path fill="#72babc" d="M266 172H670V207H266Z"/><path stroke="#ddf0da" stroke-width="2" d="M400 190h63m56 9h42m-158 4h26m115-15h23"/>
+<path fill="#54646a" d="M202 159H763V211H692a37 37 0 0 0-74 0H597a37 37 0 0 0-74 0H502a37 37 0 0 0-74 0H407a37 37 0 0 0-74 0H202Z"/>
+<path stroke="#293e46" stroke-width="6" d="M202 160H765"/>
+<g transform="translate(294 126)">
+<path stroke="#233944" stroke-width="7" d="M6 28H371"/>
+<use href="#car"/><use href="#car" x="100"/><use href="#car" x="200"/>
+<path fill="#df4135" d="M300 31V4Q300 0 304 0H354Q368 0 385 20Q394 31 375 31Z"/>
+<path fill="#233d4b" d="M353 5H368L380 16H357Z"/><path stroke="#233d4b" stroke-width="11" stroke-dasharray="11 4" d="M306 11H347"/><path stroke="#fffcdf" stroke-width="4" d="M300 21H385"/>
+</g>
+<path fill="#63954c" d="M0 156Q207 112 400 207H0ZM572 207Q792 121 920 134V207Z"/>
+<path fill="#306e54" d="M0 166Q147 162 300 207H0ZM661 207Q832 147 920 171V207Z"/>
+<g color="#154f47"><use href="#tree" transform="translate(22 211) scale(2.6)"/><use href="#tree" transform="translate(67 196) scale(1.9)"/><use href="#tree" transform="translate(94 210) scale(1.5)"/><use href="#tree" x="225" y="204"/><use href="#tree" transform="translate(754 206) scale(1.3)"/><use href="#tree" transform="translate(834 194) scale(1.8)"/><use href="#tree" transform="translate(880 214) scale(2.7)"/><use href="#tree" transform="translate(920 202) scale(1.9)"/></g>
+</svg>
+<div class="stats"><div class="pill" id="count"></div><div class="pill"><svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#008673"/><path d="m5 10 3 3 7-7" fill="none" stroke="white" stroke-width="2"/></svg><span id="score"></span><span class="divider"></span><svg width="17" height="20" viewBox="0 0 17 21"><path fill="#f47b34" d="M8 0Q20 10 15 17C9 25-4 18 2 7L5 10Q9 6 8 0Z"/><path fill="#ffce55" d="M9 10Q16 19 8 20Q2 19 9 10"/></svg><span id="streak"></span></div></div>
+</div>
+<div class="track"><div id="bar"></div></div>
+<section>
+<div class="prompt" id="prompt">Choose the missing adjective ending</div>
+<div id="sentence" lang="de" aria-live="polite"></div>
+<div id="choices"></div>
+<div class="center">
+<button class="link" id="hint"><svg width="18" height="21" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 15C6 12 2 11 2 7a7 6 0 1 1 14 0c0 4-4 5-4 8ZM6 18h6M8 20h2"/></svg>Show hint</button>
+<div id="feedback" role="status"></div>
+<button id="next" class="primary" hidden></button>
+</div>
+</section>
+</article>
+<footer>Press <kbd>1</kbd> – <kbd>5</kbd> to choose an ending &nbsp; · &nbsp; <kbd>Enter</kbd> to continue</footer>
+</main>
+<dialog id="guide"><div class="row"><h2>Endings chart</h2><button aria-label="Close chart" onclick="this.closest('dialog').close()">✕</button></div></dialog>
+<script>
+// Each row: case, declension, gender/number, sentence with [] after the adjective stem, case clue.
+// To add examples, copy a row. The game calculates the ending from the table below.
+const examples = [
+["Nominativ","Weak","m","Der klein[] Hund schläft auf dem Sofa.","Who is sleeping? The dog is the subject."],
+["Nominativ","Weak","f","Die neu[] Lehrerin kommt aus Berlin.","The teacher is the subject of kommt."],
+["Nominativ","Weak","n","Das rot[] Fahrrad gehört mir.","The bicycle is the subject of gehört."],
+["Nominativ","Weak","pl","Die jung[] Leute warten am Bahnhof.","The people are the subject of warten."],
+["Nominativ","Mixed","m","Ein kalt[] Wind weht durch die Straßen.","The wind is the subject of weht."],
+["Nominativ","Mixed","f","Meine älter[] Schwester studiert in Bonn.","The sister is the subject of studiert."],
+["Nominativ","Mixed","n","Ein klein[] Kind spielt im Garten.","The child is the subject of spielt."],
+["Nominativ","Mixed","pl","Unsere neu[] Nachbarn sind sehr nett.","The neighbors are the subject of sind."],
+["Nominativ","Strong","m","Frisch[] Kaffee duftet wunderbar.","The coffee is the subject of duftet."],
+["Nominativ","Strong","f","Gut[] Musik macht mich glücklich.","Music is the subject of macht."],
+["Nominativ","Strong","n","Kalt[] Wasser schmeckt gut.","Water is the subject of schmeckt."],
+["Nominativ","Strong","pl","Frisch[] Brötchen liegen auf dem Tisch.","The rolls are the subject of liegen."],
+["Akkusativ","Weak","m","Ich nehme den nächst[] Zug.","The train is the direct object of nehme."],
+["Akkusativ","Weak","f","Wir besuchen die alt[] Burg.","The castle is the direct object of besuchen."],
+["Akkusativ","Weak","n","Sie öffnet das groß[] Fenster.","The window is the direct object of öffnet."],
+["Akkusativ","Weak","pl","Er kauft die günstig[] Tickets.","The tickets are the direct object of kauft."],
+["Akkusativ","Mixed","m","Ich brauche einen warm[] Mantel.","The coat is the direct object of brauche."],
+["Akkusativ","Mixed","f","Lena sucht eine hell[] Wohnung.","The apartment is the direct object of sucht."],
+["Akkusativ","Mixed","n","Wir buchen ein ruhig[] Zimmer.","The room is the direct object of buchen."],
+["Akkusativ","Mixed","pl","Ich finde meine schwarz[] Schuhe nicht.","The shoes are the direct object of finde."],
+["Akkusativ","Strong","m","Ich trinke gern grün[] Tee.","Tea is the direct object of trinke."],
+["Akkusativ","Strong","f","Wir brauchen frisch[] Milch.","Milk is the direct object of brauchen."],
+["Akkusativ","Strong","n","Er kauft frisch[] Brot.","Bread is the direct object of kauft."],
+["Akkusativ","Strong","pl","Sie isst gern rot[] Äpfel.","The apples are the direct object of isst."],
+["Dativ","Weak","m","Ich helfe dem alt[] Mann.","Helfen takes the dative."],
+["Dativ","Weak","f","Sie fährt mit der neu[] Straßenbahn.","Mit takes the dative."],
+["Dativ","Weak","n","Wir wohnen neben dem klein[] Café.","Neben describes a fixed location here."],
+["Dativ","Weak","pl","Er spielt mit den klein[] Kindern.","Mit takes the dative."],
+["Dativ","Mixed","m","Sie spricht mit einem gut[] Freund.","Mit takes the dative."],
+["Dativ","Mixed","f","Ich danke meiner lieb[] Tante.","Danken takes the dative."],
+["Dativ","Mixed","n","Er wohnt in einem alt[] Haus.","In describes a fixed location here."],
+["Dativ","Mixed","pl","Wir fahren zu unseren best[] Freunden.","Zu takes the dative."],
+["Dativ","Strong","m","Ich koche mit frisch[] Knoblauch.","Mit takes the dative."],
+["Dativ","Strong","f","Sie trinkt Kaffee mit kalt[] Milch.","Mit takes the dative."],
+["Dativ","Strong","n","Bei schön[] Wetter gehen wir wandern.","Bei takes the dative."],
+["Dativ","Strong","pl","Die Suppe wird mit frisch[] Kräutern serviert.","Mit takes the dative."],
+["Genitiv","Weak","m","Die Tür des alt[] Schranks klemmt.","Whose door? The cupboard’s."],
+["Genitiv","Weak","f","Das Dach der alt[] Kirche ist rot.","Whose roof? The church’s."],
+["Genitiv","Weak","n","Die Fenster des neu[] Hauses sind groß.","The windows belong to the house."],
+["Genitiv","Weak","pl","Die Namen der neu[] Schüler stehen hier.","The names belong to the students."],
+["Genitiv","Mixed","m","Das ist das Auto meines groß[] Bruders.","The car belongs to the brother."],
+["Genitiv","Mixed","f","Das ist die Tasche meiner klein[] Schwester.","The bag belongs to the sister."],
+["Genitiv","Mixed","n","Das ist das Ende eines lang[] Gesprächs.","The phrase means ‘of a long conversation’."],
+["Genitiv","Mixed","pl","Ich kenne die Eltern meiner neu[] Freunde.","Whose parents? Those of my new friends."],
+["Genitiv","Strong","m","Wegen stark[] Regens bleiben wir zu Hause.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","f","Trotz groß[] Hitze gingen wir spazieren.","Trotz takes the genitive in standard German."],
+["Genitiv","Strong","n","Wegen schlecht[] Wetters fällt das Fest aus.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","pl","Der Preis frisch[] Tomaten steigt.","The phrase means ‘of fresh tomatoes’."],
+["Nominativ","Weak","m","Der rot[] Bus fällt heute aus.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der früh[] Zug fällt heute aus.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der letzt[] Flug fällt heute aus.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der direkt[] Anschluss fällt heute aus.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der neu[] Kollege spricht auch Italienisch.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der nett[] Nachbar spricht auch Italienisch.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der jung[] Arzt spricht auch Italienisch.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der freundlich[] Verkäufer spricht auch Italienisch.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der klein[] Schlüssel liegt unter dem Tisch.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der blau[] Stift liegt unter dem Tisch.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der grau[] Schal liegt unter dem Tisch.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der braun[] Handschuh liegt unter dem Tisch.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der alt[] Aufzug funktioniert wieder.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der link[] Bildschirm funktioniert wieder.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der groß[] Kühlschrank funktioniert wieder.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der elektrisch[] Grill funktioniert wieder.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der kurz[] Weg führt zum See.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der steil[] Pfad führt zum See.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der schmal[] Steg führt zum See.","This noun is the subject of the sentence."],
+["Nominativ","Weak","m","Der lang[] Tunnel führt zum See.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die grün[] Jacke passt mir gut.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die weiß[] Bluse passt mir gut.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die schwarz[] Hose passt mir gut.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die dick[] Mütze passt mir gut.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die öffentlich[] Bücherei öffnet um neun.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die neu[] Apotheke öffnet um neun.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die klein[] Bäckerei öffnet um neun.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die zentral[] Postfiliale öffnet um neun.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die erst[] Aufgabe dauert zehn Minuten.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die schriftlich[] Prüfung dauert zehn Minuten.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die letzt[] Übung dauert zehn Minuten.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die mündlich[] Präsentation dauert zehn Minuten.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die warm[] Suppe schmeckt wunderbar.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die scharf[] Soße schmeckt wunderbar.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die süß[] Creme schmeckt wunderbar.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die frisch[] Limonade schmeckt wunderbar.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die alt[] Brücke wird gerade renoviert.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die lang[] Straße wird gerade renoviert.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die historisch[] Kirche wird gerade renoviert.","This noun is the subject of the sentence."],
+["Nominativ","Weak","f","Die groß[] Schule wird gerade renoviert.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das schwer[] Paket kommt morgen an.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das neu[] Sofa kommt morgen an.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das bestellt[] Buch kommt morgen an.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das klein[] Geschenk kommt morgen an.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das gelb[] Haus steht am Fluss.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das weiß[] Gebäude steht am Fluss.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das alt[] Schloss steht am Fluss.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das modern[] Hotel steht am Fluss.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das offen[] Fenster stört mich beim Lernen.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das hell[] Licht stört mich beim Lernen.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das laut[] Radio stört mich beim Lernen.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das ständig[] Klingeln stört mich beim Lernen.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das frisch[] Obst steht schon bereit.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das warm[] Essen steht schon bereit.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das selbst gebacken[] Brot steht schon bereit.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das kühl[] Getränk steht schon bereit.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das erst[] Treffen findet im Mai statt.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das nächst[] Konzert findet im Mai statt.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das groß[] Fest findet im Mai statt.","This noun is the subject of the sentence."],
+["Nominativ","Weak","n","Das jährlich[] Turnier findet im Mai statt.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die klein[] Kinder spielen auf der Wiese.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die jung[] Hunde spielen auf der Wiese.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die grau[] Katzen spielen auf der Wiese.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die weiß[] Schafe spielen auf der Wiese.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die neu[] Preise stehen im Internet.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die genau[] Termine stehen im Internet.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die aktuell[] Angebote stehen im Internet.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die wichtig[] Informationen stehen im Internet.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die blau[] Handtücher hängen im Garten.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die nass[] Socken hängen im Garten.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die frisch[] Bettlaken hängen im Garten.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die bunt[] Hemden hängen im Garten.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die alt[] Bäume sind von hier aus zu sehen.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die hoh[] Berge sind von hier aus zu sehen.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die grün[] Hügel sind von hier aus zu sehen.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die weit[] Felder sind von hier aus zu sehen.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die letzt[] Gäste reisen morgen ab.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die ausländisch[] Besucher fahren morgen ab.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die müd[] Wanderer fahren morgen ab.","This noun is the subject of the sentence."],
+["Nominativ","Weak","pl","Die jung[] Musiker fahren morgen ab.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein groß[] Hund wartet vor der Tür.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein klein[] Junge wartet vor der Tür.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein älter[] Herr wartet vor der Tür.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein jung[] Mann wartet vor der Tür.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein kurz[] Spaziergang tut mir gut.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein frei[] Nachmittag tut mir gut.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein warm[] Tee tut mir gut.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein ruhig[] Abend tut mir gut.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein laut[] Knall hat mich geweckt.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein heftig[] Sturm hat mich geweckt.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein seltsam[] Traum hat mich geweckt.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Ein früh[] Anruf hat mich geweckt.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Mein best[] Freund lebt jetzt in Wien.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Mein ältest[] Bruder lebt jetzt in Wien.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Mein neu[] Chef lebt jetzt in Wien.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Mein ehemalig[] Lehrer lebt jetzt in Wien.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Kein direkt[] Zug hält hier.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Kein öffentlich[] Bus hält hier.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Kein schnell[] ICE hält hier.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","m","Kein privat[] Reisebus hält hier.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine nett[] Frau zeigt mir den Weg.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine freundlich[] Mitarbeiterin zeigt mir den Weg.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine jung[] Polizistin zeigt mir den Weg.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine hilfsbereit[] Studentin zeigt mir den Weg.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine groß[] Tasse steht auf dem Regal.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine klein[] Schale steht auf dem Regal.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine leer[] Flasche steht auf dem Regal.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine schön[] Vase steht auf dem Regal.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine kurz[] Pause hilft mir im Alltag.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine gesund[] Ernährung hilft mir im Alltag.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine täglich[] Übung hilft mir im Alltag.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Eine gut[] Planung hilft mir im Alltag.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Unsere neu[] Wohnung hat große Fenster.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Unsere klein[] Küche hat große Fenster.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Unsere gemütlich[] Ferienwohnung hat große Fenster.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Unsere hell[] Praxis hat große Fenster.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Seine jünger[] Tochter ruft jeden Sonntag an.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Seine älter[] Schwester ruft jeden Sonntag an.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Seine best[] Freundin ruft jeden Sonntag an.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","f","Seine lieb[] Großmutter ruft jeden Sonntag an.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein klein[] Boot liegt am Ufer.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein weiß[] Schiff liegt am Ufer.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein rot[] Kanu liegt am Ufer.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein alt[] Floß liegt am Ufer.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein gut[] Frühstück macht den Tag schöner.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein kurz[] Gespräch macht den Tag schöner.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein freundlich[] Lächeln macht den Tag schöner.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein ehrlich[] Lob macht den Tag schöner.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein günstig[] Zimmer ist schwer zu finden.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein bezahlbar[] Haus ist schwer zu finden.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein ruhig[] Büro ist schwer zu finden.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Ein frei[] Bett ist schwer zu finden.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Mein alt[] Handy braucht eine neue Batterie.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Mein neu[] Tablet braucht eine neue Batterie.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Mein klein[] Radio braucht eine neue Batterie.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Mein digital[] Thermometer braucht eine neue Batterie.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Unser erst[] Kind schläft gerade.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Unser jung[] Pferd schläft gerade.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Unser klein[] Kätzchen schläft gerade.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","n","Unser neu[] Haustier schläft gerade.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Meine eng[] Freunde kommen zum Essen.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Meine nett[] Kollegen kommen zum Essen.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Meine früher[] Nachbarn kommen zum Essen.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Meine erwachsen[] Kinder kommen zum Essen.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Unsere neu[] Fahrräder stehen im Keller.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Unsere schwer[] Koffer stehen im Keller.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Unsere alt[] Möbel stehen im Keller.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Unsere groß[] Kartons stehen im Keller.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Seine frisch[] Blumen gefallen mir.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Seine bunt[] Bilder gefallen mir.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Seine kreativ[] Ideen gefallen mir.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Seine lustig[] Geschichten gefallen mir.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Keine privat[] Autos dürfen hier fahren.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Keine groß[] Lastwagen dürfen hier fahren.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Keine schwer[] Fahrzeuge dürfen hier fahren.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Keine laut[] Motorräder dürfen hier fahren.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Ihre neu[] Schuhe sind zu klein.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Ihre warm[] Stiefel sind zu klein.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Ihre rot[] Socken sind zu klein.","This noun is the subject of the sentence."],
+["Nominativ","Mixed","pl","Ihre bequem[] Sandalen sind zu klein.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Stark[] Regen macht die Fahrt gefährlich.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Dicht[] Nebel macht die Fahrt gefährlich.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Heftig[] Schneefall macht die Fahrt gefährlich.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Glatt[] Asphalt macht die Fahrt gefährlich.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Heiß[] Tee steht in der Küche bereit.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Frisch[] Ingwer ist in der Küche zu finden.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Süß[] Honig passt gut zu Joghurt.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Warm[] Apfelsaft schmeckt mit Zimt besonders gut.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Regelmäßig[] Sport ist mir wichtig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Gut[] Schlaf ist mir wichtig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Täglich[] Kontakt mit Freunden ist mir wichtig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Gelegentlich[] Urlaub ist mir wichtig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Weich[] Sand bedeckt den Boden.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Fein[] Staub bedeckt den Boden.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Frisch[] Schnee bedeckt den Boden.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Gelb[] Blütenstaub bedeckt den Boden.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Deutsch[] Wein ist hier sehr beliebt.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Französisch[] Käse ist hier sehr beliebt.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Italienisch[] Kaffee ist hier sehr beliebt.","This noun is the subject of the sentence."],
+["Nominativ","Strong","m","Spanisch[] Schinken ist hier sehr beliebt.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Frisch[] Luft hilft mir beim Einschlafen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Leicht[] Bewegung hilft mir beim Einschlafen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Ruhig[] Musik hilft mir beim Einschlafen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Warm[] Milch hilft mir beim Einschlafen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Sauber[] Energie ist ein wichtiges Thema.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Bezahlbar[] Miete ist ein wichtiges Thema.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Gut[] Bildung ist ein wichtiges Thema.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Ärztlich[] Versorgung ist ein wichtiges Thema.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Stark[] Hitze erschwert die Arbeit.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Hoh[] Luftfeuchtigkeit erschwert die Arbeit.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Groß[] Kälte erschwert die Arbeit.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Schlecht[] Sicht erschwert die Arbeit.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Kalt[] Butter kommt in den Teig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Süß[] Sahne kommt in den Teig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Frisch[] Hefe kommt in den Teig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Dunkl[] Schokolade kommt in den Teig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Ehrlich[] Kritik ist immer willkommen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Schnell[] Hilfe ist immer willkommen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Klar[] Kommunikation ist immer willkommen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","f","Gut[] Vorbereitung ist immer willkommen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Warm[] Wasser ist im Preis enthalten.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Hell[] Licht ist im Preis enthalten.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Schnell[] Internet ist im Preis enthalten.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Frisch[] Obst ist im Preis enthalten.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Vollwertig[] Brot steht auf dem Speiseplan.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Frisch[] Gemüse steht auf dem Speiseplan.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Mager[] Fleisch steht auf dem Speiseplan.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Gesund[] Essen steht auf dem Speiseplan.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Laut[] Lachen kommt aus dem Zimmer.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Leis[] Flüstern kommt aus dem Zimmer.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Fröhlich[] Singen kommt aus dem Zimmer.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Heftig[] Klopfen kommt aus dem Zimmer.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Gut[] Deutsch ist für diese Stelle wichtig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Sicher[] Auftreten ist für diese Stelle wichtig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Technisch[] Wissen ist für diese Stelle wichtig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Praktisch[] Können ist für diese Stelle wichtig.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Alt[] Papier liegt im Keller.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Kaputt[] Spielzeug liegt im Keller.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Leicht[] Verpackungsmaterial liegt im Keller.","This noun is the subject of the sentence."],
+["Nominativ","Strong","n","Gebraucht[] Geschirr liegt im Keller.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Frisch[] Erdbeeren kosten heute weniger.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Reif[] Birnen kosten heute weniger.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Süß[] Kirschen kosten heute weniger.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Grün[] Trauben kosten heute weniger.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Klein[] Geschäfte prägen das Stadtbild.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Gemütlich[] Cafés prägen das Stadtbild.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Teur[] Hotels prägen das Stadtbild.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Modern[] Büros prägen das Stadtbild.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Jung[] Eltern bekommen hier Informationen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Neu[] Mitarbeiter bekommen hier Informationen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Ausländisch[] Gäste bekommen hier Informationen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Interessiert[] Besucher bekommen hier Informationen.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Gut[] Freunde bedeuten mir viel.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Schön[] Erinnerungen bedeuten mir viel.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Gemeinsam[] Erlebnisse bedeuten mir viel.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Ehrlich[] Gespräche bedeuten mir viel.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Bequem[] Schuhe sind beim Wandern praktisch.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Warm[] Jacken sind beim Wandern praktisch.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Dick[] Socken sind beim Wandern praktisch.","This noun is the subject of the sentence."],
+["Nominativ","Strong","pl","Wasserdicht[] Taschen sind beim Wandern praktisch.","This noun is the subject of the sentence."],
+["Akkusativ","Weak","m","Ich nehme den blau[] Ordner mit.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Ich nehme den groß[] Rucksack mit.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Ich nehme den klein[] Koffer mit.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Ich nehme den schwarz[] Regenschirm mit.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Wir besuchen den alt[] Markt am Samstag.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Wir besuchen den berühmt[] Dom am Samstag.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Wir besuchen den neu[] Zoo am Samstag.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Wir besuchen den botanisch[] Garten am Samstag.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Hast du den letzt[] Bus verpasst?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Hast du den früh[] Zug verpasst?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Hast du den direkt[] Flug verpasst?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Hast du den einzig[] Anschluss verpasst?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Sie liest den lang[] Brief noch einmal.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Sie liest den kurz[] Bericht noch einmal.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Sie liest den interessant[] Artikel noch einmal.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Sie liest den spannend[] Roman noch einmal.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Er repariert den kaputt[] Drucker selbst.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Er repariert den alt[] Fernseher selbst.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Er repariert den defekt[] Motor selbst.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","m","Er repariert den locker[] Türgriff selbst.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Ich schließe die offen[] Tür.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Ich schließe die schwer[] Kiste.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Ich schließe die klein[] Tasche.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Ich schließe die blau[] Dose.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Wir planen die nächst[] Reise zusammen.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Wir planen die groß[] Feier zusammen.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Wir planen die erst[] Sitzung zusammen.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Wir planen die lang[] Wanderung zusammen.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Er trägt die rot[] Krawatte gern.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Er trägt die neu[] Brille gern.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Er trägt die dunkl[] Jacke gern.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Er trägt die weiß[] Mütze gern.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Kennst du die jung[] Ärztin schon?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Kennst du die neu[] Chefin schon?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Kennst du die nett[] Verkäuferin schon?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Kennst du die freundlich[] Nachbarin schon?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Bitte bezahle die offen[] Rechnung heute.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Bitte bezahle die monatlich[] Miete heute.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Bitte bezahle die letzt[] Rate heute.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","f","Bitte bezahle die fällig[] Gebühr heute.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Sie putzt das groß[] Bad am Freitag.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Sie putzt das klein[] Fenster am Freitag.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Sie putzt das alt[] Fahrrad am Freitag.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Sie putzt das ganz[] Haus am Freitag.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Ich verstehe das letzt[] Wort nicht.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Ich verstehe das schwierig[] Thema nicht.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Ich verstehe das neu[] Gesetz nicht.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Ich verstehe das kurz[] Gedicht nicht.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Wir suchen das richtig[] Gleis.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Wir suchen das nächst[] Café.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Wir suchen das berühmt[] Museum.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Wir suchen das zentral[] Hotel.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Bitte bring das sauber[] Handtuch mit.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Bitte bring das frisch[] Brot mit.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Bitte bring das kalt[] Wasser mit.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Bitte bring das scharf[] Messer mit.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Hast du das gelb[] Schild gesehen?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Hast du das klein[] Dorf gesehen?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Hast du das hoh[] Gebäude gesehen?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","n","Hast du das schön[] Bild gesehen?","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Wir waschen die schmutzig[] Teller ab.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Wir waschen die fettig[] Pfannen ab.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Wir waschen die neu[] Gläser ab.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Wir waschen die groß[] Töpfe ab.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Ich brauche die aktuell[] Zahlen sofort.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Ich brauche die genau[] Adressen sofort.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Ich brauche die fehlend[] Dokumente sofort.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Ich brauche die richtig[] Antworten sofort.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Sie verkauft die alt[] Bücher online.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Sie verkauft die gebraucht[] Möbel online.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Sie verkauft die selbst gemacht[] Kerzen online.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Sie verkauft die bunt[] Taschen online.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Er füttert die hungrig[] Katzen jeden Morgen.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Er füttert die jung[] Pferde jeden Morgen.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Er füttert die klein[] Enten jeden Morgen.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Er füttert die weiß[] Kaninchen jeden Morgen.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Wir hören die letzt[] Nachrichten im Auto.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Wir hören die neu[] Lieder im Auto.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Wir hören die deutsch[] Podcasts im Auto.","This noun is the direct object of the verb."],
+["Akkusativ","Weak","pl","Wir hören die spannend[] Interviews im Auto.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Ich bestelle einen klein[] Salat.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Ich bestelle einen stark[] Kaffee.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Ich bestelle einen frisch[] Saft.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Ich bestelle einen warm[] Apfelstrudel.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Sie sucht einen ruhig[] Platz.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Sie sucht einen gut[] Zahnarzt.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Sie sucht einen günstig[] Tarif.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Sie sucht einen sicher[] Parkplatz.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Wir machen einen kurz[] Ausflug.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Wir machen einen lang[] Spaziergang.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Wir machen einen interessant[] Kurs.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Wir machen einen erst[] Versuch.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Er hat seinen neu[] Pass verloren.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Er hat seinen alt[] Schlüssel verloren.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Er hat seinen schwarz[] Geldbeutel verloren.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Er hat seinen teur[] Ring verloren.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Ich habe keinen frei[] Termin.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Ich habe keinen fest[] Plan.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Ich habe keinen eigen[] Garten.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","m","Ich habe keinen gültig[] Ausweis.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Wir mieten eine klein[] Wohnung.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Wir mieten eine groß[] Garage.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Wir mieten eine hell[] Halle.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Wir mieten eine gemütlich[] Hütte.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Ich schreibe eine kurz[] Nachricht.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Ich schreibe eine freundlich[] Antwort.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Ich schreibe eine offiziell[] Einladung.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Ich schreibe eine lang[] E-Mail.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Sie backt eine lecker[] Torte.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Sie backt eine frisch[] Pizza.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Sie backt eine französisch[] Spezialität.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Sie backt eine süß[] Waffel.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Er ruft seine krank[] Mutter an.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Er ruft seine best[] Freundin an.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Er ruft seine älter[] Tochter an.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Er ruft seine neu[] Kollegin an.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Ich möchte eine warm[] Mahlzeit.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Ich möchte eine kurz[] Pause.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Ich möchte eine ander[] Größe.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","f","Ich möchte eine genau[] Erklärung.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Er kauft ein gebraucht[] Auto.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Er kauft ein neu[] Fahrrad.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Er kauft ein leicht[] Zelt.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Er kauft ein bequem[] Bett.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Ich wünsche dir ein schön[] Wochenende.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Ich wünsche dir ein gut[] Jahr.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Ich wünsche dir ein froh[] Fest.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Ich wünsche dir ein lang[] Leben.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Wir brauchen ein größer[] Zimmer.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Wir brauchen ein schnell[] Taxi.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Wir brauchen ein sicher[] Passwort.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Wir brauchen ein gültig[] Ticket.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Sie zeigt mir ihr neu[] Kleid.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Sie zeigt mir ihr erst[] Foto.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Sie zeigt mir ihr alt[] Tagebuch.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Sie zeigt mir ihr klein[] Atelier.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Ich habe mein rot[] Heft vergessen.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Ich habe mein weiß[] Hemd vergessen.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Ich habe mein neu[] Ladegerät vergessen.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","n","Ich habe mein blau[] Handtuch vergessen.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Wir laden unsere neu[] Nachbarn ein.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Wir laden unsere gut[] Freunde ein.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Wir laden unsere ehemalig[] Kollegen ein.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Wir laden unsere italienisch[] Gäste ein.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Sie packt ihre warm[] Pullover ein.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Sie packt ihre dick[] Bücher ein.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Sie packt ihre bequem[] Schuhe ein.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Sie packt ihre persönlich[] Sachen ein.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Ich habe keine sauber[] Tassen mehr.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Ich habe keine frisch[] Eier mehr.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Ich habe keine frei[] Plätze mehr.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Ich habe keine weiter[] Fragen mehr.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Er besucht seine alt[] Freunde oft.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Er besucht seine erwachsen[] Kinder oft.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Er besucht seine krank[] Eltern oft.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Er besucht seine jung[] Enkel oft.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Bitte zeig mir deine letzt[] Fotos.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Bitte zeig mir deine neu[] Zeichnungen.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Bitte zeig mir deine best[] Arbeiten.","This noun is the direct object of the verb."],
+["Akkusativ","Mixed","pl","Bitte zeig mir deine schriftlich[] Aufgaben.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Zum Frühstück esse ich mild[] Käse.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Zum Frühstück esse ich frisch[] Joghurt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Zum Frühstück esse ich mager[] Schinken.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Zum Frühstück esse ich geräuchert[] Lachs.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Ich trinke schwarz[] Tee ohne Zucker.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Ich trinke kalt[] Kakao ohne Zucker.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Ich trinke frisch[] Orangensaft ohne Zucker.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Ich trinke stark[] Espresso ohne Zucker.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Wir erwarten stark[] Wind.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Wir erwarten heftig[] Regen.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Wir erwarten dicht[] Nebel.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Wir erwarten leicht[] Schneefall.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Sie braucht ärztlich[] Rat.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Sie braucht ausreichend[] Schlaf.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Sie braucht regelmäßig[] Unterricht.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Sie braucht zuverlässig[] Schutz.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Der Laden verkauft deutsch[] Honig.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Der Laden verkauft weiß[] Reis.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Der Laden verkauft braun[] Zucker.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","m","Der Laden verkauft gemahlen[] Kaffee.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Ich kaufe frisch[] Butter im Supermarkt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Ich kaufe fettarm[] Milch im Supermarkt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Ich kaufe süß[] Marmelade im Supermarkt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Ich kaufe scharf[] Wurst im Supermarkt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Er hört klassisch[] Musik beim Lesen.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Er hört deutsch[] Popmusik beim Lesen.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Er hört modern[] Tanzmusik beim Lesen.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Er hört ruhig[] Klaviermusik beim Lesen.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Wir brauchen sauber[] Luft.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Wir brauchen praktisch[] Hilfe.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Wir brauchen klar[] Orientierung.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Wir brauchen besser[] Beleuchtung.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Sie bestellt kalt[] Limonade.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Sie bestellt heiß[] Schokolade.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Sie bestellt frisch[] Suppe.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Sie bestellt vegetarisch[] Pizza.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Die Firma bietet kostenlos[] Beratung an.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Die Firma bietet flexibel[] Arbeitszeit an.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Die Firma bietet schnell[] Lieferung an.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","f","Die Firma bietet persönlich[] Betreuung an.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Die Kinder essen frisch[] Obst.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Die Kinder essen warm[] Brot.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Die Kinder essen gebraten[] Gemüse.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Die Kinder essen lecker[] Eis.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Ich brauche sauber[] Wasser für das Projekt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Ich brauche hell[] Licht für das Projekt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Ich brauche gut[] Werkzeug für das Projekt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Ich brauche fest[] Papier für das Projekt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Wir suchen freundlich[] Personal.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Wir suchen gebraucht[] Spielzeug.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Für das Regal suchen wir stabil[] Holz.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Wir suchen modern[] Zubehör.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Er bestellt kalt[] Bier.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Er bestellt still[] Wasser.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Er bestellt frisch[] Gebäck.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Er bestellt indisch[] Essen.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Sie trägt leicht[] Gepäck nach draußen.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Sie trägt schwer[] Holz nach draußen.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Sie fegt nass[] Laub vom Weg.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","n","Sie trägt trocken[] Gras nach draußen.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Ich kaufe frisch[] Tomaten auf dem Markt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Ich kaufe süß[] Pflaumen auf dem Markt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Ich kaufe gelb[] Paprikaschoten auf dem Markt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Ich kaufe grün[] Bohnen auf dem Markt.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Wir brauchen neu[] Stühle für das Büro.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Wir brauchen größer[] Tische für das Büro.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Wir brauchen hell[] Lampen für das Büro.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Wir brauchen weich[] Kissen für das Büro.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Sie sammelt alt[] Münzen.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Sie sammelt bunt[] Steine.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Sie sammelt selten[] Briefmarken.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Sie sammelt historisch[] Fotos.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Er liest deutsch[] Zeitungen im Zug.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Er liest kurz[] Geschichten im Zug.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Er liest spannend[] Bücher im Zug.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Er liest lustig[] Comics im Zug.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Das Hotel bietet ruhig[] Zimmer an.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Das Hotel bietet kostenlos[] Parkplätze an.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Das Hotel bietet geführt[] Touren an.","This noun is the direct object of the verb."],
+["Akkusativ","Strong","pl","Das Hotel bietet regional[] Gerichte an.","This noun is the direct object of the verb."],
+["Dativ","Weak","m","Ich fahre mit dem schnell[] Zug nach Hause.","Mit takes the dative."],
+["Dativ","Weak","m","Ich fahre mit dem letzt[] Bus nach Hause.","Mit takes the dative."],
+["Dativ","Weak","m","Ich fahre mit dem neu[] Wagen nach Hause.","Mit takes the dative."],
+["Dativ","Weak","m","Ich fahre mit dem alt[] Traktor nach Hause.","Mit takes the dative."],
+["Dativ","Weak","m","Wir warten vor dem groß[] Eingang.","This phrase describes a fixed location."],
+["Dativ","Weak","m","Wir warten vor dem klein[] Laden.","This phrase describes a fixed location."],
+["Dativ","Weak","m","Wir warten vor dem alt[] Bahnhof.","This phrase describes a fixed location."],
+["Dativ","Weak","m","Wir warten vor dem geschlossen[] Supermarkt.","This phrase describes a fixed location."],
+["Dativ","Weak","m","Sie erzählt dem jung[] Lehrer alles.","The person or group hearing the story takes the dative."],
+["Dativ","Weak","m","Sie erzählt dem nett[] Nachbarn alles.","The person or group hearing the story takes the dative."],
+["Dativ","Weak","m","Sie erzählt dem freundlich[] Arzt alles.","The person or group hearing the story takes the dative."],
+["Dativ","Weak","m","Sie erzählt dem neu[] Kollegen alles.","The person or group hearing the story takes the dative."],
+["Dativ","Weak","m","Nach dem lang[] Flug bin ich müde.","Nach takes the dative."],
+["Dativ","Weak","m","Nach dem anstrengend[] Kurs bin ich müde.","Nach takes the dative."],
+["Dativ","Weak","m","Nach dem kurz[] Besuch bin ich müde.","Nach takes the dative."],
+["Dativ","Weak","m","Nach dem erst[] Arbeitstag bin ich müde.","Nach takes the dative."],
+["Dativ","Weak","m","Er kommt aus dem kalt[] Norden.","Aus takes the dative."],
+["Dativ","Weak","m","Er kommt aus dem sonnig[] Süden.","Aus takes the dative."],
+["Dativ","Weak","m","Er kommt aus dem nah[] Wald zurück.","Aus takes the dative."],
+["Dativ","Weak","m","Er kommt aus dem dunkl[] Keller.","Aus takes the dative."],
+["Dativ","Weak","f","Wir gehen zu der neu[] Ärztin.","Zu takes the dative."],
+["Dativ","Weak","f","Wir gehen zu der groß[] Ausstellung.","Zu takes the dative."],
+["Dativ","Weak","f","Wir gehen zu der klein[] Kirche.","Zu takes the dative."],
+["Dativ","Weak","f","Wir gehen zu der alt[] Brücke.","Zu takes the dative."],
+["Dativ","Weak","f","Ich fahre mit der letzt[] Bahn.","Mit takes the dative."],
+["Dativ","Weak","f","Ich fahre mit der schnell[] Fähre.","Mit takes the dative."],
+["Dativ","Weak","f","Ich fahre mit der rot[] Straßenbahn.","Mit takes the dative."],
+["Dativ","Weak","f","Ich fahre mit der früh[] U-Bahn.","Mit takes the dative."],
+["Dativ","Weak","f","Das Buch liegt auf der weich[] Decke.","This phrase describes a fixed location."],
+["Dativ","Weak","f","Das Buch liegt auf der gelb[] Bank.","This phrase describes a fixed location."],
+["Dativ","Weak","f","Das Buch liegt auf der schmal[] Ablage.","This phrase describes a fixed location."],
+["Dativ","Weak","f","Das Buch liegt auf der oberst[] Stufe.","This phrase describes a fixed location."],
+["Dativ","Weak","f","Seit der letzt[] Reise ist viel Zeit vergangen.","Seit takes the dative."],
+["Dativ","Weak","f","Seit der groß[] Feier ist viel Zeit vergangen.","Seit takes the dative."],
+["Dativ","Weak","f","Seit der schwer[] Prüfung ist viel Zeit vergangen.","Seit takes the dative."],
+["Dativ","Weak","f","Seit der erst[] Fahrstunde ist viel Zeit vergangen.","Seit takes the dative."],
+["Dativ","Weak","f","Ich helfe der älter[] Dame.","Helfen takes the dative."],
+["Dativ","Weak","f","Ich helfe der krank[] Nachbarin.","Helfen takes the dative."],
+["Dativ","Weak","f","Ich helfe der neu[] Schülerin.","Helfen takes the dative."],
+["Dativ","Weak","f","Ich helfe der jung[] Mutter.","Helfen takes the dative."],
+["Dativ","Weak","n","Vor dem klein[] Kino steht ein Brunnen.","This phrase describes a fixed location."],
+["Dativ","Weak","n","Vor dem neu[] Rathaus steht ein Brunnen.","This phrase describes a fixed location."],
+["Dativ","Weak","n","Vor dem alt[] Theater steht ein Brunnen.","This phrase describes a fixed location."],
+["Dativ","Weak","n","Vor dem groß[] Kaufhaus steht ein Brunnen.","This phrase describes a fixed location."],
+["Dativ","Weak","n","Sie spielt mit dem klein[] Kind.","Mit takes the dative."],
+["Dativ","Weak","n","Sie spielt mit dem jung[] Kätzchen.","Mit takes the dative."],
+["Dativ","Weak","n","Sie spielt mit dem bunt[] Spielzeug.","Mit takes the dative."],
+["Dativ","Weak","n","Sie spielt mit dem neu[] Puppenhaus.","Mit takes the dative."],
+["Dativ","Weak","n","Wir sitzen in dem gemütlich[] Café.","This phrase describes a fixed location."],
+["Dativ","Weak","n","Wir sitzen in dem hell[] Zimmer.","This phrase describes a fixed location."],
+["Dativ","Weak","n","Wir sitzen in dem ruhig[] Restaurant.","This phrase describes a fixed location."],
+["Dativ","Weak","n","Wir sitzen in dem klein[] Boot.","This phrase describes a fixed location."],
+["Dativ","Weak","n","Nach dem warm[] Essen gehe ich spazieren.","Nach takes the dative."],
+["Dativ","Weak","n","Nach dem kurz[] Telefonat gehe ich spazieren.","Nach takes the dative."],
+["Dativ","Weak","n","Nach dem wichtig[] Treffen gehe ich spazieren.","Nach takes the dative."],
+["Dativ","Weak","n","Nach dem lang[] Training gehe ich spazieren.","Nach takes the dative."],
+["Dativ","Weak","n","Er fährt zu dem jährlich[] Fest.","Zu takes the dative."],
+["Dativ","Weak","n","Er fährt zu dem kostenlos[] Konzert.","Zu takes the dative."],
+["Dativ","Weak","n","Er fährt zu dem erst[] Spiel.","Zu takes the dative."],
+["Dativ","Weak","n","Er fährt zu dem international[] Turnier.","Zu takes the dative."],
+["Dativ","Weak","pl","Sie spricht mit den neu[] Mitarbeitern.","Mit takes the dative."],
+["Dativ","Weak","pl","Sie spricht mit den jung[] Eltern.","Mit takes the dative."],
+["Dativ","Weak","pl","Sie spricht mit den ausländisch[] Gästen.","Mit takes the dative."],
+["Dativ","Weak","pl","Sie spricht mit den freundlich[] Nachbarn.","Mit takes the dative."],
+["Dativ","Weak","pl","Wir stehen zwischen den alt[] Bäumen.","This phrase describes a fixed location."],
+["Dativ","Weak","pl","Wir stehen zwischen den hoh[] Häusern.","This phrase describes a fixed location."],
+["Dativ","Weak","pl","Wir stehen zwischen den groß[] Autos.","This phrase describes a fixed location."],
+["Dativ","Weak","pl","Wir stehen zwischen den weiß[] Säulen.","This phrase describes a fixed location."],
+["Dativ","Weak","pl","Ich danke den fleißig[] Helfern.","Danken takes the dative."],
+["Dativ","Weak","pl","Ich danke den nett[] Kolleginnen.","Danken takes the dative."],
+["Dativ","Weak","pl","Ich danke den geduldig[] Lehrern.","Danken takes the dative."],
+["Dativ","Weak","pl","Ich danke den ehrlich[] Freunden.","Danken takes the dative."],
+["Dativ","Weak","pl","Nach den lang[] Ferien beginnt der Alltag.","Nach takes the dative."],
+["Dativ","Weak","pl","Nach den schwer[] Prüfungen beginnt der Alltag.","Nach takes the dative."],
+["Dativ","Weak","pl","Nach den letzt[] Feiertagen beginnt der Alltag.","Nach takes the dative."],
+["Dativ","Weak","pl","Nach den erst[] Wochen beginnt der Alltag.","Nach takes the dative."],
+["Dativ","Weak","pl","Sie kommt aus den nah[] Bergen.","Aus takes the dative."],
+["Dativ","Weak","pl","Sie kommt aus den grün[] Tälern.","Aus takes the dative."],
+["Dativ","Weak","pl","Sie kommt aus den nördlich[] Regionen.","Aus takes the dative."],
+["Dativ","Weak","pl","Sie kommt aus den klein[] Dörfern.","Aus takes the dative."],
+["Dativ","Mixed","m","Ich wohne bei einem alt[] Freund.","Bei takes the dative."],
+["Dativ","Mixed","m","Ich wohne bei einem nett[] Mann.","Bei takes the dative."],
+["Dativ","Mixed","m","Ich wohne bei einem ehemalig[] Kollegen.","Bei takes the dative."],
+["Dativ","Mixed","m","Ich wohne bei einem entfernt[] Verwandten.","Bei takes the dative."],
+["Dativ","Mixed","m","Wir essen an einem rund[] Tisch.","This phrase describes a fixed location."],
+["Dativ","Mixed","m","Wir essen an einem schön[] Ort.","This phrase describes a fixed location."],
+["Dativ","Mixed","m","Wir essen an einem ruhig[] See.","This phrase describes a fixed location."],
+["Dativ","Mixed","m","Wir essen an einem sonnig[] Platz.","This phrase describes a fixed location."],
+["Dativ","Mixed","m","Sie arbeitet mit einem neu[] Computer.","Mit takes the dative."],
+["Dativ","Mixed","m","Sie arbeitet mit einem groß[] Bildschirm.","Mit takes the dative."],
+["Dativ","Mixed","m","Sie arbeitet mit einem klein[] Drucker.","Mit takes the dative."],
+["Dativ","Mixed","m","Sie arbeitet mit einem digital[] Kalender.","Mit takes the dative."],
+["Dativ","Mixed","m","Er hilft seinem jünger[] Bruder.","Helfen takes the dative."],
+["Dativ","Mixed","m","Er hilft seinem krank[] Vater.","Helfen takes the dative."],
+["Dativ","Mixed","m","Er hilft seinem best[] Freund.","Helfen takes the dative."],
+["Dativ","Mixed","m","Er hilft seinem neu[] Nachbarn.","Helfen takes the dative."],
+["Dativ","Mixed","m","Seit einem intensiv[] Sprachkurs spreche ich sicherer.","Seit takes the dative."],
+["Dativ","Mixed","m","Seit einem kurz[] Besuch in Köln liebe ich die Stadt.","Seit takes the dative."],
+["Dativ","Mixed","m","Seit einem schwer[] Unfall fährt er vorsichtiger.","Seit takes the dative."],
+["Dativ","Mixed","m","Seit einem anstrengend[] Umzug tut mir der Rücken weh.","Seit takes the dative."],
+["Dativ","Mixed","f","Wir schlafen in einer klein[] Pension.","This phrase describes a fixed location."],
+["Dativ","Mixed","f","Wir schlafen in einer gemütlich[] Hütte.","This phrase describes a fixed location."],
+["Dativ","Mixed","f","Wir schlafen in einer ruhig[] Wohnung.","This phrase describes a fixed location."],
+["Dativ","Mixed","f","Wir schlafen in einer alt[] Villa.","This phrase describes a fixed location."],
+["Dativ","Mixed","f","Sie schreibt mit einer rot[] Feder.","Mit takes the dative."],
+["Dativ","Mixed","f","Sie schreibt mit einer neu[] Tastatur.","Mit takes the dative."],
+["Dativ","Mixed","f","Sie schreibt mit einer ruhig[] Hand.","Mit takes the dative."],
+["Dativ","Mixed","f","Sie schreibt mit einer einfach[] App.","Mit takes the dative."],
+["Dativ","Mixed","f","Er kommt von einer lang[] Reise zurück.","Von takes the dative."],
+["Dativ","Mixed","f","Er kommt von einer kurz[] Wanderung zurück.","Von takes the dative."],
+["Dativ","Mixed","f","Er kommt von einer wichtig[] Sitzung zurück.","Von takes the dative."],
+["Dativ","Mixed","f","Er kommt von einer groß[] Feier zurück.","Von takes the dative."],
+["Dativ","Mixed","f","Ich telefoniere mit meiner best[] Freundin.","Mit takes the dative."],
+["Dativ","Mixed","f","Ich telefoniere mit meiner älter[] Schwester.","Mit takes the dative."],
+["Dativ","Mixed","f","Ich telefoniere mit meiner neu[] Chefin.","Mit takes the dative."],
+["Dativ","Mixed","f","Ich telefoniere mit meiner ehemalig[] Lehrerin.","Mit takes the dative."],
+["Dativ","Mixed","f","Bei einer schwierig[] Aufgabe brauche ich Ruhe.","Bei takes the dative."],
+["Dativ","Mixed","f","Bei einer schriftlich[] Prüfung brauche ich Ruhe.","Bei takes the dative."],
+["Dativ","Mixed","f","Bei einer lang[] Fahrt brauche ich Ruhe.","Bei takes the dative."],
+["Dativ","Mixed","f","Bei einer wichtig[] Entscheidung brauche ich Ruhe.","Bei takes the dative."],
+["Dativ","Mixed","n","Er fährt mit einem alt[] Fahrrad.","Mit takes the dative."],
+["Dativ","Mixed","n","Er fährt mit einem klein[] Boot.","Mit takes the dative."],
+["Dativ","Mixed","n","Er fährt mit einem neu[] Auto.","Mit takes the dative."],
+["Dativ","Mixed","n","Er fährt mit einem schnell[] Motorrad.","Mit takes the dative."],
+["Dativ","Mixed","n","Wir treffen uns vor einem groß[] Hotel.","This phrase describes a fixed location."],
+["Dativ","Mixed","n","Wir treffen uns vor einem klein[] Geschäft.","This phrase describes a fixed location."],
+["Dativ","Mixed","n","Wir treffen uns vor einem modern[] Museum.","This phrase describes a fixed location."],
+["Dativ","Mixed","n","Wir treffen uns vor einem alt[] Schloss.","This phrase describes a fixed location."],
+["Dativ","Mixed","n","Sie arbeitet in einem hell[] Büro.","This phrase describes a fixed location."],
+["Dativ","Mixed","n","Sie arbeitet in einem international[] Team.","This phrase describes a fixed location."],
+["Dativ","Mixed","n","Sie arbeitet in einem neu[] Krankenhaus.","This phrase describes a fixed location."],
+["Dativ","Mixed","n","Sie arbeitet in einem bekannt[] Unternehmen.","This phrase describes a fixed location."],
+["Dativ","Mixed","n","Ich erzähle meinem klein[] Kind eine Geschichte.","The person or group hearing the story takes the dative."],
+["Dativ","Mixed","n","Ich erzähle meinem jung[] Publikum eine Geschichte.","The person or group hearing the story takes the dative."],
+["Dativ","Mixed","n","Ich erzähle meinem neu[] Team eine Geschichte.","The person or group hearing the story takes the dative."],
+["Dativ","Mixed","n","Ich erzähle meinem best[] Patenkind eine Geschichte.","The person or group hearing the story takes the dative."],
+["Dativ","Mixed","n","Nach einem kurz[] Bad geht es mir besser.","Nach takes the dative."],
+["Dativ","Mixed","n","Nach einem gut[] Frühstück geht es mir besser.","Nach takes the dative."],
+["Dativ","Mixed","n","Nach einem lang[] Wochenende geht es mir besser.","Nach takes the dative."],
+["Dativ","Mixed","n","Nach einem spannend[] Spiel geht es mir besser.","Nach takes the dative."],
+["Dativ","Mixed","pl","Wir spielen mit unseren klein[] Kindern.","Mit takes the dative."],
+["Dativ","Mixed","pl","Wir spielen mit unseren neu[] Freunden.","Mit takes the dative."],
+["Dativ","Mixed","pl","Wir spielen mit unseren jung[] Hunden.","Mit takes the dative."],
+["Dativ","Mixed","pl","Wir spielen mit unseren deutsch[] Gästen.","Mit takes the dative."],
+["Dativ","Mixed","pl","Sie wohnt bei ihren alt[] Eltern.","Bei takes the dative."],
+["Dativ","Mixed","pl","Sie wohnt bei ihren lieb[] Großeltern.","Bei takes the dative."],
+["Dativ","Mixed","pl","Sie wohnt bei ihren best[] Freunden.","Bei takes the dative."],
+["Dativ","Mixed","pl","Sie wohnt bei ihren erwachsen[] Kindern.","Bei takes the dative."],
+["Dativ","Mixed","pl","Er erzählt von seinen lang[] Reisen.","The person or group hearing the story takes the dative."],
+["Dativ","Mixed","pl","Er erzählt von seinen lustig[] Erlebnissen.","The person or group hearing the story takes the dative."],
+["Dativ","Mixed","pl","Er erzählt von seinen früher[] Kollegen.","The person or group hearing the story takes the dative."],
+["Dativ","Mixed","pl","Er erzählt von seinen neu[] Plänen.","The person or group hearing the story takes the dative."],
+["Dativ","Mixed","pl","Ich vertraue meinen eng[] Freunden.","Vertrauen takes the dative."],
+["Dativ","Mixed","pl","Ich vertraue meinen erfahren[] Ärzten.","Vertrauen takes the dative."],
+["Dativ","Mixed","pl","Ich vertraue meinen nett[] Nachbarn.","Vertrauen takes the dative."],
+["Dativ","Mixed","pl","Ich vertraue meinen älter[] Geschwistern.","Vertrauen takes the dative."],
+["Dativ","Mixed","pl","Das gehört zu meinen schön[] Erinnerungen.","Zu takes the dative."],
+["Dativ","Mixed","pl","Das gehört zu meinen liebst[] Dingen.","Zu takes the dative."],
+["Dativ","Mixed","pl","Das gehört zu meinen persönlich[] Schätzen.","Zu takes the dative."],
+["Dativ","Mixed","pl","Das gehört zu meinen wertvoll[] Erfahrungen.","Zu takes the dative."],
+["Dativ","Strong","m","Wir bleiben bei stark[] Regen drinnen.","Bei takes the dative."],
+["Dativ","Strong","m","Wir bleiben bei dicht[] Nebel drinnen.","Bei takes the dative."],
+["Dativ","Strong","m","Wir bleiben bei heftig[] Wind drinnen.","Bei takes the dative."],
+["Dativ","Strong","m","Wir bleiben bei groß[] Lärm drinnen.","Bei takes the dative."],
+["Dativ","Strong","m","Ich esse Brot mit mild[] Käse.","Mit takes the dative."],
+["Dativ","Strong","m","Ich esse Brot mit frisch[] Schinken.","Mit takes the dative."],
+["Dativ","Strong","m","Ich esse Brot mit süß[] Honig.","Mit takes the dative."],
+["Dativ","Strong","m","Ich esse Brot mit geräuchert[] Fisch.","Mit takes the dative."],
+["Dativ","Strong","m","Sie arbeitet mit groß[] Erfolg.","Mit takes the dative."],
+["Dativ","Strong","m","Sie arbeitet mit groß[] Spaß am Verkauf.","Mit takes the dative."],
+["Dativ","Strong","m","Sie arbeitet mit stark[] Einsatz.","Mit takes the dative."],
+["Dativ","Strong","m","Sie arbeitet mit klar[] Blick.","Mit takes the dative."],
+["Dativ","Strong","m","Nach lang[] Unterricht brauche ich eine Pause.","Nach takes the dative."],
+["Dativ","Strong","m","Nach lang[] Flug trinke ich Wasser.","Nach takes the dative."],
+["Dativ","Strong","m","Nach intensiv[] Sport trinke ich Wasser.","Nach takes the dative."],
+["Dativ","Strong","m","Nach tief[] Schlaf trinke ich Wasser.","Nach takes the dative."],
+["Dativ","Strong","m","Das Zimmer riecht nach frisch[] Kaffee.","Nach takes the dative."],
+["Dativ","Strong","m","Das Zimmer riecht nach süß[] Kuchen.","Nach takes the dative."],
+["Dativ","Strong","m","Das Zimmer riecht nach grün[] Tee.","Nach takes the dative."],
+["Dativ","Strong","m","Das Zimmer riecht nach kalt[] Rauch.","Nach takes the dative."],
+["Dativ","Strong","f","Ich koche mit frisch[] Sahne.","Mit takes the dative."],
+["Dativ","Strong","f","Ich koche mit weich[] Butter.","Mit takes the dative."],
+["Dativ","Strong","f","Ich koche mit scharf[] Soße.","Mit takes the dative."],
+["Dativ","Strong","f","Ich koche mit fettarm[] Milch.","Mit takes the dative."],
+["Dativ","Strong","f","Sie antwortet mit ruhig[] Stimme.","Mit takes the dative."],
+["Dativ","Strong","f","Sie antwortet mit groß[] Geduld.","Mit takes the dative."],
+["Dativ","Strong","f","Sie antwortet mit ehrlich[] Freude.","Mit takes the dative."],
+["Dativ","Strong","f","Sie antwortet mit leicht[] Unsicherheit.","Mit takes the dative."],
+["Dativ","Strong","f","Bei stark[] Hitze bleiben wir zu Hause.","Bei takes the dative."],
+["Dativ","Strong","f","Bei groß[] Kälte bleiben wir zu Hause.","Bei takes the dative."],
+["Dativ","Strong","f","Bei schlecht[] Sicht bleiben wir zu Hause.","Bei takes the dative."],
+["Dativ","Strong","f","Bei hoh[] Luftfeuchtigkeit bleiben wir zu Hause.","Bei takes the dative."],
+["Dativ","Strong","f","Nach lang[] Krankheit arbeitet sie wieder.","Nach takes the dative."],
+["Dativ","Strong","f","Nach kurz[] Pause arbeitet sie wieder.","Nach takes the dative."],
+["Dativ","Strong","f","Nach gründlich[] Vorbereitung arbeitet sie wieder.","Nach takes the dative."],
+["Dativ","Strong","f","Nach erfolgreich[] Behandlung arbeitet sie wieder.","Nach takes the dative."],
+["Dativ","Strong","f","Das Kleid ist aus fein[] Seide.","Aus takes the dative."],
+["Dativ","Strong","f","Das Kleid ist aus weich[] Baumwolle.","Aus takes the dative."],
+["Dativ","Strong","f","Das Kleid ist aus warm[] Wolle.","Aus takes the dative."],
+["Dativ","Strong","f","Das Kleid ist aus leicht[] Kunstfaser.","Aus takes the dative."],
+["Dativ","Strong","n","Wir essen Fisch mit frisch[] Brot.","Mit takes the dative."],
+["Dativ","Strong","n","Wir essen Fisch mit gegrillt[] Gemüse.","Mit takes the dative."],
+["Dativ","Strong","n","Wir essen Fisch mit cremig[] Kartoffelpüree.","Mit takes the dative."],
+["Dativ","Strong","n","Wir essen Fisch mit warm[] Fladenbrot.","Mit takes the dative."],
+["Dativ","Strong","n","Die Bank ist aus hell[] Holz.","Aus takes the dative."],
+["Dativ","Strong","n","Die Bank ist aus stabil[] Metall.","Aus takes the dative."],
+["Dativ","Strong","n","Die Bank ist aus alt[] Eisen.","Aus takes the dative."],
+["Dativ","Strong","n","Die Bank ist aus hart[] Plastik.","Aus takes the dative."],
+["Dativ","Strong","n","Bei schlecht[] Wetter kann ich nicht lesen.","Bei takes the dative."],
+["Dativ","Strong","n","Bei schwach[] Licht kann ich nicht lesen.","Bei takes the dative."],
+["Dativ","Strong","n","Bei laut[] Geschrei kann ich mich kaum konzentrieren.","Bei takes the dative."],
+["Dativ","Strong","n","Bei stark[] Gewitter kann ich nicht lesen.","Bei takes the dative."],
+["Dativ","Strong","n","Er spricht von groß[] Glück.","Von takes the dative."],
+["Dativ","Strong","n","Er spricht von gut[] Essen.","Von takes the dative."],
+["Dativ","Strong","n","Er spricht von friedlich[] Zusammenleben.","Von takes the dative."],
+["Dativ","Strong","n","Er spricht von schnell[] Wachstum.","Von takes the dative."],
+["Dativ","Strong","n","Die Flasche ist mit kalt[] Wasser gefüllt.","Mit takes the dative."],
+["Dativ","Strong","n","Die Flasche ist mit frisch[] Öl gefüllt.","Mit takes the dative."],
+["Dativ","Strong","n","Die Flasche ist mit dunkl[] Bier gefüllt.","Mit takes the dative."],
+["Dativ","Strong","n","Die Flasche ist mit klar[] Quellwasser gefüllt.","Mit takes the dative."],
+["Dativ","Strong","pl","Sie kocht mit frisch[] Pilzen.","Mit takes the dative."],
+["Dativ","Strong","pl","Sie kocht mit rot[] Zwiebeln.","Mit takes the dative."],
+["Dativ","Strong","pl","Sie kocht mit grün[] Erbsen.","Mit takes the dative."],
+["Dativ","Strong","pl","Sie kocht mit scharf[] Gewürzen.","Mit takes the dative."],
+["Dativ","Strong","pl","Wir reisen mit klein[] Kindern.","Mit takes the dative."],
+["Dativ","Strong","pl","Wir reisen mit gut[] Freunden.","Mit takes the dative."],
+["Dativ","Strong","pl","Wir reisen mit leicht[] Koffern.","Mit takes the dative."],
+["Dativ","Strong","pl","Wir reisen mit bequem[] Schuhen.","Mit takes the dative."],
+["Dativ","Strong","pl","Er erzählt von fern[] Ländern.","The person or group hearing the story takes the dative."],
+["Dativ","Strong","pl","Er erzählt von groß[] Städten.","The person or group hearing the story takes the dative."],
+["Dativ","Strong","pl","Er erzählt von alt[] Burgen.","The person or group hearing the story takes the dative."],
+["Dativ","Strong","pl","Er erzählt von spannend[] Abenteuern.","The person or group hearing the story takes the dative."],
+["Dativ","Strong","pl","Die Straße führt zu klein[] Dörfern.","Zu takes the dative."],
+["Dativ","Strong","pl","Die Straße führt zu schön[] Stränden.","Zu takes the dative."],
+["Dativ","Strong","pl","Die Straße führt zu ruhig[] Seen.","Zu takes the dative."],
+["Dativ","Strong","pl","Die Straße führt zu hoh[] Bergen.","Zu takes the dative."],
+["Dativ","Strong","pl","Nach lang[] Gesprächen geht es weiter.","Nach takes the dative."],
+["Dativ","Strong","pl","Nach schwierig[] Verhandlungen geht es weiter.","Nach takes the dative."],
+["Dativ","Strong","pl","Nach heftig[] Diskussionen geht es weiter.","Nach takes the dative."],
+["Dativ","Strong","pl","Nach kurz[] Pausen geht es weiter.","Nach takes the dative."],
+["Genitiv","Weak","m","Die Farbe des neu[] Wagens gefällt mir.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Die Farbe des alt[] Teppichs gefällt mir.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Die Farbe des blau[] Himmels gefällt mir.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Die Farbe des grün[] Mantels gefällt mir.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Der Preis des gebraucht[] Computers ist gestiegen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Der Preis des frisch[] Fischs ist gestiegen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Der Preis des regional[] Weins ist gestiegen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Der Preis des neu[] Fahrradsitzes ist gestiegen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Während des lang[] Flugs schlief er.","Während takes the genitive in formal German."],
+["Genitiv","Weak","m","Während des ganz[] Films schlief er.","Während takes the genitive in formal German."],
+["Genitiv","Weak","m","Während des erst[] Teils schlief er.","Während takes the genitive in formal German."],
+["Genitiv","Weak","m","Während des kurz[] Vortrags schlief er.","Während takes the genitive in formal German."],
+["Genitiv","Weak","m","Am Ende des schmal[] Weges steht eine Lampe.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Am Ende des dunkl[] Tunnels steht eine Lampe.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Am Ende des lang[] Flurs steht eine Lampe.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Am Ende des steil[] Pfades steht eine Lampe.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","m","Wegen des stark[] Regens fahren wir nicht.","Wegen takes the genitive in formal German."],
+["Genitiv","Weak","m","Wegen des heftig[] Sturms fahren wir nicht.","Wegen takes the genitive in formal German."],
+["Genitiv","Weak","m","Wegen des dicht[] Nebels fahren wir nicht.","Wegen takes the genitive in formal German."],
+["Genitiv","Weak","m","Wegen des früh[] Winters fahren wir nicht.","Wegen takes the genitive in formal German."],
+["Genitiv","Weak","f","Die Fenster der alt[] Schule sind offen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","f","Die Fenster der neu[] Wohnung sind offen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","f","Die Fenster der klein[] Küche sind offen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","f","Die Fenster der groß[] Halle sind offen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","f","Während der lang[] Fahrt las ich ein Buch.","Während takes the genitive in formal German."],
+["Genitiv","Weak","f","Während der kurz[] Pause las ich ein Buch.","Während takes the genitive in formal German."],
+["Genitiv","Weak","f","Während der letzt[] Stunde las ich ein Buch.","Während takes the genitive in formal German."],
+["Genitiv","Weak","f","Während der ganz[] Reise las ich ein Buch.","Während takes the genitive in formal German."],
+["Genitiv","Weak","f","Die Adresse der neu[] Praxis steht hier.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","f","Die Adresse der nächst[] Apotheke steht hier.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","f","Die Adresse der örtlich[] Bank steht hier.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","f","Die Adresse der zuständig[] Behörde steht hier.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","f","Wegen der groß[] Hitze kann ich nicht schlafen.","Wegen takes the genitive in formal German."],
+["Genitiv","Weak","f","Wegen der stark[] Erkältung kann ich nicht schlafen.","Wegen takes the genitive in formal German."],
+["Genitiv","Weak","f","Wegen der schlecht[] Luft kann ich nicht schlafen.","Wegen takes the genitive in formal German."],
+["Genitiv","Weak","f","Wegen der laut[] Musik kann ich nicht schlafen.","Wegen takes the genitive in formal German."],
+["Genitiv","Weak","f","Die Leiterin der klein[] Firma ist im Urlaub.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","f","Die Leiterin der neu[] Abteilung ist im Urlaub.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","f","Die Leiterin der städtisch[] Bücherei ist im Urlaub.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","f","Die Leiterin der international[] Gruppe ist im Urlaub.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Das Dach des alt[] Hauses ist beschädigt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Das Dach des neu[] Museums ist beschädigt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Das Dach des klein[] Hotels ist beschädigt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Das Dach des historisch[] Gebäudes ist beschädigt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Während des erst[] Spiels war es warm.","Während takes the genitive in formal German."],
+["Genitiv","Weak","n","Während des lang[] Gesprächs war es warm.","Während takes the genitive in formal German."],
+["Genitiv","Weak","n","Während des gemeinsam[] Essens war es warm.","Während takes the genitive in formal German."],
+["Genitiv","Weak","n","Während des ganz[] Konzerts war es warm.","Während takes the genitive in formal German."],
+["Genitiv","Weak","n","In der Mitte des hell[] Zimmers steht ein Tisch.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","In der Mitte des groß[] Dorfes steht eine Kirche.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","In der Mitte des klein[] Büros steht ein Tisch.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","In der Mitte des alt[] Schulgebäudes liegt die Aula.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Der Besitzer des rot[] Autos wohnt hier.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Der Besitzer des weiß[] Bootes wohnt hier.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Der Besitzer des klein[] Cafés wohnt hier.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Der Besitzer des schwarz[] Pferdes wohnt hier.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Der Inhalt des lang[] Schreibens war interessant.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Der Inhalt des neu[] Buches war interessant.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Der Inhalt des letzt[] Kapitels war interessant.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","n","Der Inhalt des kurz[] Videos war interessant.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Die Eltern der klein[] Kinder warten draußen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Die Eltern der neu[] Schüler warten draußen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Die Eltern der jung[] Spieler warten draußen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Die Eltern der krank[] Mädchen warten draußen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Während der letzt[] Wochen war ich zu Hause.","Während takes the genitive in formal German."],
+["Genitiv","Weak","pl","Während der lang[] Ferien war ich zu Hause.","Während takes the genitive in formal German."],
+["Genitiv","Weak","pl","Während der erst[] Tage war ich zu Hause.","Während takes the genitive in formal German."],
+["Genitiv","Weak","pl","Während der kalt[] Monate war ich zu Hause.","Während takes the genitive in formal German."],
+["Genitiv","Weak","pl","Die Preise der frisch[] Waren sinken.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Die Preise der neu[] Wohnungen sinken.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Die Preise der regional[] Produkte sinken.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Die Preise der gebraucht[] Autos sinken.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Die Türen der alt[] Häuser sind geschlossen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Die Türen der klein[] Geschäfte sind geschlossen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Die Türen der leer[] Zimmer sind geschlossen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Die Türen der modern[] Büros sind geschlossen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Weak","pl","Wegen der laut[] Bauarbeiten verschieben wir das Treffen.","Wegen takes the genitive in formal German."],
+["Genitiv","Weak","pl","Wegen der stark[] Regenfälle verschieben wir das Treffen.","Wegen takes the genitive in formal German."],
+["Genitiv","Weak","pl","Wegen der hoh[] Kosten verschieben wir das Treffen.","Wegen takes the genitive in formal German."],
+["Genitiv","Weak","pl","Wegen der technisch[] Probleme verschieben wir das Treffen.","Wegen takes the genitive in formal German."],
+["Genitiv","Mixed","m","Das ist die Nummer eines gut[] Arztes.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Das ist die Nummer eines alt[] Freundes.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Das ist die Nummer eines nett[] Kollegen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Das ist die Nummer eines zuverlässig[] Handwerkers.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Während eines kurz[] Besuchs lernte ich sie kennen.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","m","Während eines lang[] Spaziergangs lernte ich sie kennen.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","m","Während eines gemeinsam[] Ausflugs lernte ich sie kennen.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","m","Während eines privat[] Empfangs lernte ich sie kennen.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","m","Der Anfang eines neu[] Kurses ist oft aufregend.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Der Anfang eines spannend[] Romans ist oft aufregend.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Der Anfang eines lang[] Films ist oft aufregend.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Der Anfang eines schwierig[] Projekttages ist oft aufregend.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Das Büro meines älter[] Bruders ist im Zentrum.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Das Büro meines neu[] Chefs ist im Zentrum.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Das Büro meines früher[] Kollegen ist im Zentrum.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Das Büro meines best[] Freundes ist im Zentrum.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Der Kauf eines gebraucht[] Wagens ist geplant.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Der Kauf eines neu[] Kühlschranks ist geplant.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Der Kauf eines modern[] Computers ist geplant.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","m","Der Kauf eines groß[] Schranks ist geplant.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Sie ist die Tochter einer bekannt[] Sängerin.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Sie ist die Tochter einer jung[] Ärztin.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Sie ist die Tochter einer gut[] Freundin.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Sie ist die Tochter einer ehemalig[] Lehrerin.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Während einer kurz[] Pause machte ich Fotos.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","f","Während einer lang[] Reise machte ich Fotos.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","f","Während einer beruflich[] Fortbildung machte ich Fotos.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","f","Während einer interessant[] Führung machte ich Fotos.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","f","Wir suchen den Eingang einer alt[] Kirche.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Wir suchen den Eingang einer groß[] Schule.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Wir suchen den Eingang einer klein[] Galerie.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Wir suchen den Eingang einer neu[] Klinik.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Das ist das Fahrrad meiner klein[] Schwester.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Das ist das Fahrrad meiner ältest[] Tochter.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Das ist das Fahrrad meiner neu[] Nachbarin.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Das ist das Fahrrad meiner nett[] Kollegin.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","f","Wegen einer schwer[] Erkältung bleibe ich hier.","Wegen takes the genitive in formal German."],
+["Genitiv","Mixed","f","Wegen einer wichtig[] Prüfung bleibe ich hier.","Wegen takes the genitive in formal German."],
+["Genitiv","Mixed","f","Wegen einer dringend[] Reparatur bleibe ich hier.","Wegen takes the genitive in formal German."],
+["Genitiv","Mixed","f","Wegen einer lang[] Besprechung bleibe ich hier.","Wegen takes the genitive in formal German."],
+["Genitiv","Mixed","n","Der Bau eines neu[] Hauses dauert lange.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Der Bau eines modern[] Hotels dauert lange.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Der Bau eines groß[] Krankenhauses dauert lange.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Der Bau eines klein[] Theaters dauert lange.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Während eines kurz[] Telefonats klingelte es.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","n","Während eines lang[] Gesprächs klingelte es.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","n","Während eines festlich[] Essens klingelte es.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","n","Während eines wichtig[] Treffens klingelte es.","Während takes the genitive in formal German."],
+["Genitiv","Mixed","n","Die Geschichte eines klein[] Dorfes fasziniert mich.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Die Geschichte eines alt[] Schlosses fasziniert mich.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Die Geschichte eines berühmt[] Bildes fasziniert mich.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Die Geschichte eines jung[] Paares fasziniert mich.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Die Tür meines neu[] Autos klemmt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Die Tür meines klein[] Zimmers klemmt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Die Tür meines hell[] Büros klemmt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Die Tür meines alt[] Gartenhauses klemmt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Der Preis eines gut[] Fahrrads hat sich geändert.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Der Preis eines einfach[] Tickets hat sich geändert.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Der Preis eines warm[] Essens hat sich geändert.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","n","Der Preis eines groß[] Pakets hat sich geändert.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Das sind die Kinder meiner best[] Freunde.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Das sind die Kinder meiner älter[] Geschwister.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Das sind die Kinder meiner neu[] Nachbarn.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Das sind die Kinder meiner früher[] Kollegen.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Die Namen unserer neu[] Gäste stehen auf der Liste.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Die Namen unserer jung[] Spieler stehen auf der Liste.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Die Namen unserer freiwillig[] Helfer stehen auf der Liste.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Die Namen unserer international[] Partner stehen auf der Liste.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Trotz seiner groß[] Sorgen bleibt er ruhig.","Trotz takes the genitive in formal German."],
+["Genitiv","Mixed","pl","Trotz seiner finanziell[] Probleme bleibt er ruhig.","Trotz takes the genitive in formal German."],
+["Genitiv","Mixed","pl","Trotz seiner stark[] Schmerzen bleibt er ruhig.","Trotz takes the genitive in formal German."],
+["Genitiv","Mixed","pl","Trotz seiner schlecht[] Erfahrungen bleibt er ruhig.","Trotz takes the genitive in formal German."],
+["Genitiv","Mixed","pl","Die Fotos ihrer letzt[] Reisen hängen im Flur.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Die Fotos ihrer klein[] Kinder hängen im Flur.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Die Fotos ihrer alt[] Freunde hängen im Flur.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Die Fotos ihrer klein[] Haustiere hängen im Flur.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Mixed","pl","Wegen unserer unterschiedlich[] Pläne bleiben wir zu Hause.","Wegen takes the genitive in formal German."],
+["Genitiv","Mixed","pl","Wegen unserer lang[] Arbeitszeiten bleiben wir zu Hause.","Wegen takes the genitive in formal German."],
+["Genitiv","Mixed","pl","Wegen unserer krank[] Kinder bleiben wir zu Hause.","Wegen takes the genitive in formal German."],
+["Genitiv","Mixed","pl","Wegen unserer hoh[] Ausgaben bleiben wir zu Hause.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","m","Wegen dicht[] Nebels ist die Straße gesperrt.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","m","Wegen stark[] Windes ist die Straße gesperrt.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","m","Wegen heftig[] Schneefalls ist die Straße gesperrt.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","m","Wegen anhaltend[] Regens ist die Straße gesperrt.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","m","Trotz groß[] Lärms gehen wir zu Fuß.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","m","Trotz stark[] Verkehrs gehen wir zu Fuß.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","m","Trotz leicht[] Regens gehen wir zu Fuß.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","m","Trotz kalt[] Windes gehen wir zu Fuß.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","m","Der Duft frisch[] Kaffees zieht durch die Küche.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","m","Der Duft heiß[] Tees zieht durch die Küche.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","m","Der Duft süß[] Kuchens zieht durch die Küche.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","m","Der Duft warm[] Apfelstrudels zieht durch die Küche.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","m","Wegen hoh[] Drucks ist er müde.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","m","Wegen ständig[] Stresses ist er müde.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","m","Wegen schlecht[] Schlafs ist er müde.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","m","Wegen fehlend[] Ausgleichs ist er müde.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","m","Trotz gut[] Willens hat es nicht geklappt.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","m","Trotz groß[] Einsatzes hat es nicht geklappt.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","m","Trotz regelmäßig[] Sports bin ich schnell außer Atem.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","m","Trotz regelmäßig[] Unterrichts hat es nicht geklappt.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","f","Wegen groß[] Hitze bleiben wir im Hotel.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","f","Wegen stark[] Kälte bleiben wir im Hotel.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","f","Wegen schlecht[] Sicht bleiben wir im Hotel.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","f","Wegen dicht[] Bewölkung bleiben wir im Hotel.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","f","Trotz lang[] Wartezeit lächelt sie.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","f","Trotz groß[] Müdigkeit lächelt sie.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","f","Trotz schlecht[] Laune lächelt sie.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","f","Trotz stark[] Nervosität lächelt sie.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","f","Mit Hilfe modern[] Technik lernen wir schneller.","Mit Hilfe is followed by a genitive phrase here."],
+["Genitiv","Strong","f","Mit Hilfe künstlich[] Intelligenz lernen wir schneller.","Mit Hilfe is followed by a genitive phrase here."],
+["Genitiv","Strong","f","Mit Hilfe speziell[] Software lernen wir schneller.","Mit Hilfe is followed by a genitive phrase here."],
+["Genitiv","Strong","f","Mit Hilfe digital[] Lerntechnik lernen wir schneller.","Mit Hilfe is followed by a genitive phrase here."],
+["Genitiv","Strong","f","Wegen laut[] Musik beschweren sich die Gäste.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","f","Wegen schlecht[] Beleuchtung beschweren sich die Gäste.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","f","Wegen stark[] Verschmutzung beschweren sich die Gäste.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","f","Wegen fehlend[] Heizung beschweren sich die Gäste.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","f","Trotz intensiv[] Suche blieb das Problem ungelöst.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","f","Trotz gründlich[] Prüfung blieb das Problem ungelöst.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","f","Trotz schnell[] Hilfe blieb das Problem ungelöst.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","f","Trotz gut[] Planung blieb das Problem ungelöst.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","n","Der Geruch frisch[] Brotes erinnert mich an früher.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","n","Der Geruch gebraten[] Fleisches erinnert mich an früher.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","n","Der Geruch warm[] Gebäcks erinnert mich an früher.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","n","Der Geruch geröstet[] Getreides erinnert mich an früher.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","n","Wegen schlecht[] Wetters fällt der Unterricht aus.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","n","Wegen stark[] Glatteises fällt der Unterricht aus.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","n","Wegen heftig[] Gewitters fällt der Unterricht aus.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","n","Wegen dicht[] Schneetreibens fällt der Unterricht aus.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","n","Trotz schön[] Wetters bleibt das Hotel leer.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","n","Trotz hell[] Sonnenlichts bleibt das Hotel leer.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","n","Trotz warm[] Wassers bleibt das Hotel leer.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","n","Trotz gut[] Essens bleibt das Hotel leer.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","n","Der Verkauf gebraucht[] Spielzeugs ist hier erlaubt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","n","Der Verkauf frisch[] Gemüses ist hier erlaubt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","n","Der Verkauf regional[] Obstes ist hier erlaubt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","n","Der Verkauf billig[] Fleisches ist hier erlaubt.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","pl","Wegen technisch[] Probleme müssen wir warten.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","pl","Wegen hoh[] Preise müssen wir warten.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","pl","Wegen fehlend[] Ersatzteile müssen wir warten.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","pl","Wegen neu[] Regeln müssen wir warten.","Wegen takes the genitive in formal German."],
+["Genitiv","Strong","pl","Trotz stark[] Schmerzen erreicht sie ihr Ziel.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","pl","Trotz schwierig[] Bedingungen erreicht sie ihr Ziel.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","pl","Trotz lang[] Pausen erreicht sie ihr Ziel.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","pl","Trotz klein[] Fehler erreicht sie ihr Ziel.","Trotz takes the genitive in formal German."],
+["Genitiv","Strong","pl","Die Zahl offen[] Stellen nimmt zu.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","pl","Die Zahl arbeitslos[] Menschen nimmt zu.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","pl","Die Zahl frei[] Plätze nimmt zu.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","pl","Die Zahl international[] Gäste nimmt zu.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","pl","Der Kauf gebraucht[] Bücher ist hier möglich.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","pl","Der Kauf regional[] Produkte ist hier möglich.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","pl","Der Kauf frisch[] Lebensmittel ist hier möglich.","This phrase answers wessen? (whose? or of what?)."],
+["Genitiv","Strong","pl","Der Kauf bequem[] Schuhe ist hier möglich.","This phrase answers wessen? (whose? or of what?)."]
+];
+const cases = ['Nominativ','Akkusativ','Dativ','Genitiv'];
+const genders = {m:'masculine', f:'feminine', n:'neuter', pl:'plural'};
+const tables = {
+ Weak:['e e e en','en e e en','en en en en','en en en en'],
+ Mixed:['er e es en','en e es en','en en en en','en en en en'],
+ Strong:['er e es e','en e es e','em er em en','en er en er']
+};
+const labels = {Weak:'after der, die, das',Mixed:'after ein, kein or a possessive',Strong:'without an article'};
+const endings = ['e','en','er','es','em'];
+const $ = id=>document.getElementById(id);
+cases.forEach(c=>$('cases').add(new Option(c,c)));
+for(const [type,rows] of Object.entries(tables)){
+ $('types').add(new Option(type,type));
+ $('guide').insertAdjacentHTML('beforeend',`<h3>${type}</h3>${labels[type]}<table><thead><tr><th>Case</th><th>der</th><th>die</th><th>das</th><th>Plural</th></tr></thead><tbody>${rows.map((r,i)=>'<tr><th>'+cases[i]+'</th>'+r.split(' ').map(e=>'<td>–'+e+'</td>').join('')+'</tr>').join('')}</tbody></table>`);
+}
+$('chart').onclick=()=>$('guide').showModal();
+function ending([c,t,g]){
+ return tables[t][cases.indexOf(c)].split(' ')[Object.keys(genders).indexOf(g)];
+}
+function shuffle(a){
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+let deck,index,score,streak,answered,misses,review;
+// Prefer the least recently shown items, including after a filter change.
+const lastShown=new Map();
+let turn=0;
+function start(){
+ const groups = new Map();
+ for(const row of examples){
+  const [c,t]=row;
+  if(($('cases').value && $('cases').value!==c)||($('types').value && $('types').value!==t)) continue;
+  if(!groups.has(c+t)) groups.set(c+t,[]);
+  groups.get(c+t).push(row);
+ }
+ const queues=[...groups.values()].map(group=>
+  shuffle(group).sort((a,b)=>(lastShown.get(b)||0)-(lastShown.get(a)||0))
+ );
+ deck=[];
+ while(deck.length<12 && queues.some(q=>q.length)){
+  for(const q of shuffle(queues)){
+   if(q.length && deck.length<12) deck.push(q.pop());
+  }
+ }
+ review=false;
+ resetRound();
+}
+function resetRound(){
+ index=score=streak=0;
+ misses=[];
+ show();
+}
+function stats(){
+ $('count').textContent=(review?'Review ':'Question ')+Math.min(index+1,deck.length)+' / '+deck.length;
+ $('score').textContent=score+' correct';
+ $('streak').textContent=streak+' streak';
+ $('bar').style.width=100*Math.min(index+Number(answered),deck.length)/deck.length+'%';
+}
+function show(){
+ answered=false;
+ stats();
+ $('feedback').textContent='';
+ $('choices').replaceChildren();
+ $('next').hidden=true;
+ $('hint').hidden=false;
+ $('prompt').textContent='Choose the missing adjective ending';
+ lastShown.set(deck[index],++turn);
+ const [, , ,sentence]=deck[index];
+ const [before,after]=sentence.split('[]');
+ const split=before.lastIndexOf(' ')+1;
+ const word=document.createElement('span');
+ word.className='word';
+ const gap=document.createElement('span');
+ gap.id='gap';
+ gap.setAttribute('aria-label','missing ending');
+ word.append(before.slice(split),gap);
+ $('sentence').replaceChildren(before.slice(0,split),word,after);
+ endings.forEach((e,i)=>{
+  const button=document.createElement('button');
+  button.textContent='-'+e;
+  button.setAttribute('aria-keyshortcuts',i+1);
+  button.onclick=()=>answer(e);
+  $('choices').append(button);
+ });
+}
+function clue(){
+ const [c,t,g,,why]=deck[index];
+ return c+' · '+genders[g]+' · '+t+' '+labels[t]+'. '+why;
+}
+$('hint').onclick=()=>{
+ $('hint').hidden=true;
+ $('feedback').textContent=clue();
+};
+function answer(e){
+ if(answered||index>=deck.length)return;
+ answered=true;
+ const correct=ending(deck[index]),ok=e===correct;
+ if(ok){score++;streak++}else{streak=0;misses.push(deck[index])}
+ stats();
+ $('gap').textContent=correct;
+ $('gap').removeAttribute('aria-label');
+ [...$('choices').children].forEach((btn,i)=>{
+  btn.disabled=true;
+  btn.className=endings[i]===correct?'right':endings[i]===e?'wrong':'';
+ });
+ $('hint').hidden=true;
+ const status=document.createElement('b');
+ status.textContent=ok?'Richtig!  –'+correct:'You chose –'+e+'. The ending is –'+correct+'.';
+ $('feedback').replaceChildren(status,document.createElement('br'),clue());
+ $('next').textContent=index+1===deck.length?'See results →':'Next question →';
+ $('next').hidden=false;
+ $('next').focus({preventScroll:true});
+ $('next').scrollIntoView({block:'nearest'});
+}
+$('next').onclick=()=>{
+ if(index===deck.length){
+  if(!misses.length)return start();
+  deck=shuffle(misses);
+  review=true;
+  return resetRound();
+ }
+ if(++index<deck.length)return show();
+ $('prompt').textContent=review?'Review complete':'Round complete';
+ $('sentence').textContent=score===deck.length?'Perfekt!':'Weiter so!';
+ $('feedback').textContent=score+' of '+deck.length+' correct.';
+ $('choices').replaceChildren();
+ $('next').textContent=misses.length?'Review mistakes ('+misses.length+')':'Play again';
+};
+$('restart').onclick=start;
+$("cases").onchange=$("types").onchange=event=>{start();event.target.blur()};
+document.addEventListener('keydown',event=>{
+ if($('guide').open||event.repeat||event.ctrlKey||event.metaKey||event.altKey||event.target.tagName==='SELECT')return;
+ if(/^[1-5]$/.test(event.key))answer(endings[event.key-1]);
+ if(event.key==='Enter'&&!$('next').hidden&&![ $('chart'),$('restart') ].includes(event.target)){
+  event.preventDefault();
+  $('next').click();
+ }
+});
+start();
+</script>
+</html>
